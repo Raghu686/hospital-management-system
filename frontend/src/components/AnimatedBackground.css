@@ -1,0 +1,123 @@
+.bg-medical-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg-main);
+}
+
+.med-layer {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  transition: transform 0.1s linear; /* Smooth parallax */
+}
+
+/* Base anchor positioning */
+.med-anchor {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+/* Stethoscope: Top-right, very slow floating */
+.stethoscope-anchor {
+  top: 10%;
+  right: 15%;
+  width: 250px;
+  animation: floatSlow 15s ease-in-out infinite;
+}
+
+/* DNA Helix: Bottom-right, very slow rotation */
+.dna-anchor {
+  bottom: 10%;
+  right: 5%;
+  width: 150px;
+  animation: rotateSlow 20s linear infinite;
+}
+
+/* Capsules: Bottom-left, subtle drifting */
+.capsule-anchor {
+  bottom: 15%;
+  left: 20%;
+  width: 120px;
+  animation: driftSlow 18s ease-in-out infinite alternate;
+}
+
+/* ECG Waveform: Behind analytics (centered horizontally, top-ish) */
+.ecg-anchor {
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  opacity: 0.6;
+}
+
+/* Microscope: One side section, low opacity */
+.microscope-anchor {
+  top: 40%;
+  left: 5%;
+  width: 200px;
+  animation: floatSubtle 12s ease-in-out infinite;
+}
+
+/* Particles: Far background */
+.med-particle {
+  position: absolute;
+  background: var(--primary);
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: pulseParticle 4s ease-in-out infinite alternate;
+}
+
+/* Animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes driftSlow {
+  0% { transform: translate(0, 0) rotate(-5deg); }
+  100% { transform: translate(10px, -15px) rotate(5deg); }
+}
+
+@keyframes floatSubtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseParticle {
+  0% { transform: scale(1); opacity: 0.1; }
+  100% { transform: scale(1.5); opacity: 0.3; }
+}
+
+/* Typing Interactions */
+.is-typing .med-particle {
+  animation: pulseParticleTyping 0.5s ease-in-out infinite alternate;
+  background: var(--secondary);
+}
+
+.is-typing .ecg-line {
+  stroke-width: 4px;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 5px var(--secondary));
+  transition: all 0.2s ease;
+}
+
+.is-typing.near-layer .med-anchor {
+  filter: drop-shadow(0 0 10px rgba(117, 103, 248, 0.2));
+  transform: scale(1.02);
+  transition: all 0.3s ease;
+}
+
+@keyframes pulseParticleTyping {
+  0% { transform: scale(1); opacity: 0.2; }
+  100% { transform: scale(2); opacity: 0.6; }
+}

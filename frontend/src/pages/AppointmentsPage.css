@@ -1,0 +1,230 @@
+.page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page-header {
+  margin-bottom: 8px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.search-box {
+  position: relative;
+  width: 250px;
+}
+
+.search-box .icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 14px 10px 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(117, 103, 248, 0.15);
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background: rgba(100,100,140,0.05);
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--primary), #9d93f9);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(117, 103, 248, 0.2);
+  transition: all 0.2s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(117, 103, 248, 0.3);
+}
+
+.appointments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.appt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.appt-card-header {
+  margin-bottom: 4px;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.status-badge-confirmed {
+  background: rgba(79, 197, 181, 0.15);
+  color: #389e90;
+}
+
+.status-badge-pending {
+  background: rgba(244, 208, 111, 0.2);
+  color: #b59218;
+}
+
+.status-badge-cancelled {
+  background: rgba(255, 139, 139, 0.15);
+  color: #d64949;
+}
+
+.icon-btn {
+  color: var(--text-secondary);
+  padding: 4px;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.icon-btn:hover {
+  background: rgba(100,100,140,0.1);
+  color: var(--text-primary);
+}
+
+.appt-patient-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.patient-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(117, 103, 248, 0.1);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.appt-patient-info h4 {
+  font-size: 1.1rem;
+  margin-bottom: 2px;
+}
+
+.appt-patient-info p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.appt-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: rgba(100,100,140,0.03);
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.detail-item.full-width {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgba(100,100,140,0.1);
+  padding-top: 12px;
+  margin-top: 4px;
+}
+
+.doctor-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.5;
+}
+
+.appt-card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.action-btn-success, .action-btn-danger, .action-btn-secondary {
+  flex: 1;
+  padding: 8px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+  gap: 6px;
+}
+
+.action-btn-success {
+  background: rgba(79, 197, 181, 0.1);
+  color: var(--secondary);
+}
+.action-btn-success:hover { background: rgba(79, 197, 181, 0.2); }
+
+.action-btn-danger {
+  background: rgba(255, 139, 139, 0.1);
+  color: var(--accent);
+}
+.action-btn-danger:hover { background: rgba(255, 139, 139, 0.2); }
+
+.action-btn-secondary {
+  background: rgba(100,100,140,0.05);
+  color: var(--text-primary);
+}
+.action-btn-secondary:hover { background: rgba(100,100,140,0.1); }
+
+.full-width {
+  width: 100%;
+}
